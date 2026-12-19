@@ -1,0 +1,16 @@
+.findly-panel{position:fixed;z-index:2147483000;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.16);overflow:hidden;max-height:70vh;overflow-y:auto;font:inherit;display:none}
+.findly-panel.is-open{display:block}
+.findly-item{display:flex;align-items:center;gap:.75rem;padding:.6rem .8rem;text-decoration:none;color:inherit;border-bottom:1px solid rgba(0,0,0,.06)}
+.findly-item:last-of-type{border-bottom:0}
+.findly-item[aria-selected="true"],.findly-item:hover{background:rgba(0,0,0,.05)}
+.findly-item__img{width:48px;height:48px;flex:0 0 48px;border-radius:6px;background:rgba(0,0,0,.05);object-fit:cover}
+.findly-item__body{min-width:0;display:block}
+.findly-item__title{display:block;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.findly-item__meta{display:block;font-size:.85em;opacity:.7;margin-top:.15rem}
+.findly-all{display:block;padding:.7rem .8rem;text-align:center;font-weight:600;text-decoration:none;color:var(--findly-accent,#111);border-top:1px solid rgba(0,0,0,.08)}
+.findly-empty{padding:.9rem .8rem;opacity:.7}
+html.findly-hide-native .predictive-search,html.findly-hide-native predictive-search [id^="predictive-search-results"],html.findly-hide-native #predictive-search-results{display:none!important}
+.findly-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem .8rem 0}
+.findly-chip{display:inline-block;font-size:.78em;font-weight:600;padding:.2rem .55rem;border-radius:999px;background:var(--findly-accent,#111);color:#fff}
+.findly-note{padding:.6rem .8rem .2rem;font-size:.85em;font-weight:600;opacity:.8}
+.findly-item__ph{display:flex;align-items:center;justify-content:center;font-weight:700;opacity:.55}

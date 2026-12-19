@@ -1,0 +1,58 @@
+{%- comment -%}
+  Alteora AI Search — app embed. Adds instant AI results under every search box of the theme.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'findly.css' | asset_url }}" media="all">
+<script>
+  window.FindlyConfig = {
+    root: {{ routes.root_url | json }},
+    moneyFormat: {{ shop.money_format | json }},
+    fullPage: {{ block.settings.full_page | json }},
+    hideNative: {{ block.settings.hide_native | json }},
+    showPrice: {{ block.settings.show_price | json }},
+    accent: {{ block.settings.accent | json }},
+    text: {
+      viewAll: {{ 'findly.view_all' | t | json }},
+      noResults: {{ 'findly.no_results' | t | json }},
+      soldOut: {{ 'findly.sold_out' | t | json }},
+      under: {{ 'findly.under' | t | json }},
+      over: {{ 'findly.over' | t | json }},
+      cheapest: {{ 'findly.cheapest' | t | json }},
+      inStock: {{ 'findly.in_stock' | t | json }},
+      suggested: {{ 'findly.suggested' | t | json }}
+    }
+  };
+</script>
+<script src="{{ 'findly.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Alteora AI Search",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_page",
+      "label": "Use Alteora for the full search results page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_native",
+      "label": "Hide the theme's own predictive search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices in instant results",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Highlight color",
+      "default": "#111111"
+    }
+  ]
+}
+{% endschema %}

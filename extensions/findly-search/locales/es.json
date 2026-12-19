@@ -1,0 +1,12 @@
+{
+  "findly": {
+    "view_all": "Ver todos los resultados",
+    "no_results": "No se encontraron productos",
+    "sold_out": "Agotado",
+    "under": "Menos de",
+    "over": "Más de",
+    "cheapest": "Precio más bajo primero",
+    "in_stock": "En stock",
+    "suggested": "Sin resultados exactos. Productos más parecidos:"
+  }
+}

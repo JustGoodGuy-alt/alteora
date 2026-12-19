@@ -1,0 +1,32 @@
+# Render blueprint for Alteora AI Search.
+# One web service (Docker) with a persistent disk for the SQLite database.
+services:
+  - type: web
+    name: alteora-ai-search
+    runtime: docker
+    plan: starter          # a persistent disk needs a paid instance
+    region: frankfurt
+    healthCheckPath: /healthz
+    disk:
+      name: alteora-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:/data/prod.sqlite
+      - key: SCOPES
+        value: read_products,write_app_proxy
+      - key: BILLING_TEST
+        value: "true"      # test charges until the App Store review is approved; then set to "false"
+      - key: SHOPIFY_API_KEY
+        sync: false        # Client ID from the Shopify Dev Dashboard
+      - key: SHOPIFY_API_SECRET
+        sync: false        # Client secret from the Shopify Dev Dashboard
+      - key: SHOPIFY_APP_URL
+        sync: false        # https://<your-service>.onrender.com
+      - key: AI_API_KEY
+        sync: false        # OpenAI key dedicated to production
+      - key: SUPPORT_EMAIL
+        sync: false        # address shown on the support and privacy pages

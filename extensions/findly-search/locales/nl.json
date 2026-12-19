@@ -1,0 +1,12 @@
+{
+  "findly": {
+    "view_all": "Alle resultaten bekijken",
+    "no_results": "Geen producten gevonden",
+    "sold_out": "Uitverkocht",
+    "under": "Onder",
+    "over": "Boven",
+    "cheapest": "Laagste prijs eerst",
+    "in_stock": "Op voorraad",
+    "suggested": "Geen exacte resultaten. Dichtstbijzijnde producten:"
+  }
+}

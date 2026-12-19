@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// ---------- Alteora ----------
+
+model Shop {
+  shop          String    @id
+  plan          String    @default("free") // free | starter | growth
+  status        String    @default("idle") // idle | indexing | ready | error
+  productCount  Int       @default(0)
+  lastIndexedAt DateTime?
+  lastError     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Product {
+  id          String   @id // Shopify product GID
+  shop        String
+  handle      String
+  title       String
+  vendor      String   @default("")
+  productType String   @default("")
+  tags        String   @default("")
+  description String   @default("")
+  options     String   @default("")
+  price       Float    @default(0)
+  currency    String   @default("")
+  image       String?
+  available   Boolean  @default(true)
+  // Embedding vector, stored as JSON array of numbers (null if no AI key configured)
+  embedding   String?
+  textHash    String   @default("")
+  updatedAt   DateTime @updatedAt
+
+  @@index([shop])
+}
+
+model SearchLog {
+  id          Int      @id @default(autoincrement())
+  shop        String
+  query       String
+  resultCount Int
+  createdAt   DateTime @default(now())
+
+  @@index([shop, createdAt])
+}
+
+// Merchant rules: for one search, extra words to understand it and products to show first.
+model SearchRule {
+  id        Int      @id @default(autoincrement())
+  shop      String
+  query     String   // normalized search text
+  synonyms  String   @default("")
+  pinned    String   @default("[]") // JSON array of product GIDs
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([shop, query])
+}
+
+// What shoppers do after a search: a click on a result, or an add to cart after that click.
+model SearchEvent {
+  id        Int      @id @default(autoincrement())
+  shop      String
+  kind      String   // click | cart
+  query     String
+  handle    String
+  value     Float    @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([shop, createdAt])
+}
