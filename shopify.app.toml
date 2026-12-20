@@ -1,14 +1,15 @@
 # This file stores configurations for your Shopify app.
 client_id = "be0b67f5202b7a8637a19c1b8aa3034f"
 name = "Alteora AI Search"
-application_url = "https://example.com"
+application_url = "https://alteora-ai-search.onrender.com"
 embedded = true
 
 [build]
-automatically_update_urls_on_dev = true
+# Production URLs are fixed: "shopify app dev" must not replace them with a tunnel.
+automatically_update_urls_on_dev = false
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [ "https://alteora-ai-search.onrender.com/api/auth" ]
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
